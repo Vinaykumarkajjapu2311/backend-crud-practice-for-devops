@@ -15,7 +15,8 @@ app.get("/items", (req, res) => {
 app.get("/items/:id", (req, res) => {
   const id = parseInt(req.params.id, 10);
   const item = items.find((i) => i.id === id);
-  if (!item) return res.status(404).json({ error: "Item not found" });
+  if (!item)
+    return res.status(404).json({ error: "Item not found in the items array" });
   res.json(item);
 });
 
